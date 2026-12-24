@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tabungan 🍎">
+  <title>Tabungan Snow White</title>
+
+  <!-- Ikon Apel & Mahkota Snow White untuk Layar Utama iOS -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231d3557'/%3E%3Ccircle cx='36' cy='38' r='5' fill='%23f4d35e'/%3E%3Ccircle cx='146' cy='42' r='4' fill='%23f4d35e'/%3E%3Cpath d='M90 54 C64 54 48 74 48 100 C48 128 68 144 82 144 C86 144 88 142 90 142 C92 142 94 144 98 144 C112 144 132 128 132 100 C132 74 116 54 90 54 Z' fill='%23c9184a'/%3E%3Cpath d='M90 54 C90 42 98 34 108 34' stroke='%232ecc71' stroke-width='7' stroke-linecap='round' fill='none'/%3E%3Cpolygon points='68,52 75,34 90,46 105,34 112,52' fill='%23f4d35e'/%3E%3C/svg%3E">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+      color: #1a1a2e;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #fffdfb;
+      width: 100%;
+      max-width: 500px;
+      padding: 26px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      border: 4px solid #c9184a;
+      position: relative;
+      overflow: hidden;
+    }
+    .sticker-corner-tl {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      font-size: 20px;
+    }
+    .sticker-corner-tr {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-top: 8px;
+    }
+    .header h1 {
+      font-size: 21px;
+      margin: 0;
+      color: #1d3557;
+      font-weight: 700;
+    }
+    .header p {
+      font-size: 12px;
+      color: #c9184a;
+      margin: 4px 0 0;
+      font-weight: 500;
+    }
+    .summary-card {
+      background: linear-gradient(135deg, #1d3557 0%, #0b132b 100%);
+      color: #ffffff;
+      padding: 20px;
+      border-radius: 18px;
+      text-align: center;
+      margin-bottom: 20px;
+      border: 2px solid #f4d35e;
+      box-shadow: 0 6px 15px rgba(29, 53, 87, 0.25);
+      position: relative;
+    }
+    .card-stickers-top {
+      font-size: 15px;
+      letter-spacing: 6px;
+      margin-bottom: 4px;
+    }
+    .summary-card p.label {
+      margin: 0;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .summary-card h2 {
+      margin: 6px 0 14px;
+      font-size: 28px;
+      color: #f4d35e;
+      font-weight: 700;
+    }
+    .progress-wrapper {
+      position: relative;
+      margin: 26px 0 10px;
+    }
+    .bar-ends {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: #f8fafc;
+      font-weight: 500;
+    }
+    .progress-bar-bg {
+      background: rgba(255, 255, 255, 0.2);
+      height: 18px;
+      border-radius: 20px;
+      overflow: visible;
+      position: relative;
+    }
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #c9184a, #ff4d6d);
+      height: 100%;
+      width: 0%;
+      border-radius: 20px;
+      transition: width 0.5s ease;
+      position: relative;
+    }
+    .progress-mascot {
+      position: absolute;
+      right: -14px;
+      top: -24px;
+      font-size: 26px;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+      transition: all 0.5s ease;
+    }
+    .target-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .badge-percent {
+      background: #c9184a;
+      color: white;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .milestone-banner {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #fde68a;
+      font-weight: 500;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: #f8f9fa;
+      border: 1.5px solid #1d3557;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-box.date-box {
+      border-color: #c9184a;
+      background: #fff0f3;
+    }
+    .stat-box span.title {
+      display: block;
+      font-size: 11px;
+      color: #555;
+      font-weight: 500;
+    }
+    .stat-box span.value {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #111;
+      margin-top: 3px;
+    }
+    .stat-box.date-box span.value {
+      color: #c9184a;
+    }
+    .delayed-note {
+      font-size: 10px;
+      color: #a4133c;
+      display: block;
+      margin-top: 2px;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #1d3557;
+    }
+    input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #1d3557;
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    .btn-tambah {
+      background: #1d3557;
+      color: #ffffff;
+    }
+    .btn-tambah:hover {
+      background: #142640;
+    }
+    .btn-tarik {
+      background: #c9184a;
+      color: #ffffff;
+    }
+    .btn-tarik:hover {
+      background: #a4133c;
+    }
+    h3 {
+      font-size: 15px;
+      margin: 22px 0 10px;
+      color: #111;
+      border-bottom: 2px dashed #c9184a;
+      padding-bottom: 6px;
+    }
+    .history-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 8px;
+      border-bottom: 1px solid #eee;
+      border-radius: 8px;
+    }
+    .history-item:hover {
+      background: #f8f9fa;
+    }
+    .history-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .history-note {
+      font-weight: 600;
+      font-size: 13px;
+      color: #111;
+    }
+    .history-date {
+      font-size: 11px;
+      color: #777;
+    }
+    .history-amount {
+      font-weight: 700;
+      font-size: 13px;
+      margin-right: 10px;
+    }
+    .amount-in { color: #1d3557; }
+    .amount-out { color: #c9184a; }
+    .btn-delete {
+      background: #111;
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      padding: 0;
+      font-size: 12px;
+      line-height: 24px;
+      text-align: center;
+    }
+    .empty-state {
+      text-align: center;
+      color: #999;
+      font-size: 12px;
+      padding: 18px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <span class="sticker-corner-tl">🍎🌟</span>
+  <span class="sticker-corner-tr">👑🍎</span>
+
+  <div class="header">
+    <h1>👑 Tabungan Snow White 🍎</h1>
+    <p>🌟 Patokan 50% di 17 Juta • Target Akhir 25 Juta 🌟</p>
+  </div>
+
+  <div class="summary-card">
+    <div class="card-stickers-top">🌟 🍎 👑 🍎 🌟</div>
+    <p class="label">Total Saldo Saat Ini</p>
+    <h2 id="totalSaldo">Rp 0</h2>
+
+    <div class="progress-wrapper">
+      <div class="bar-ends">
+        <span>🍎 Rp 0</span>
+        <span>🌟 50%: Rp 17 Jt</span>
+        <span>👑 Rp 25 Jt</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar">
+          <span class="progress-mascot" id="mascot">🍎</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="target-info">
+      <span class="badge-percent" id="progressPercent">0%</span>
+      <span id="targetDisplay">👑 Target Akhir: Rp 25.000.000</span>
+    </div>
+    <div class="milestone-banner" id="milestoneText">
+      🌟 Kurang Rp 17.000.000 lagi menuju patokan 50% (Rp 17 Juta)
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-box">
+      <span class="title">🍎 Sisa Target Akhir</span>
+      <span class="value" id="sisaTarget">Rp 25.000.000</span>
+    </div>
+    <div class="stat-box date-box">
+      <span class="title">🌟 Perkiraan Tercapai</span>
+      <span class="value" id="targetDateText">9 Mei 2027</span>
+      <span class="delayed-note" id="delayedNote"></span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="nominal">Nominal (Rp) 🍎</label>
+    <input type="number" id="nominal" placeholder="Contoh: 50000" min="1">
+  </div>
+  <div class="form-group">
+    <label for="catatan">Catatan / Keterangan 🌟</label>
+    <input type="text" id="catatan" placeholder="Contoh: Uang jajan / Jajan seblak">
+  </div>
+
+  <div class="btn-group">
+    <button type="button" class="btn-tambah" onclick="tambahTransaksi('masuk')">+ Tambah Nabung 🍎</button>
+    <button type="button" class="btn-tarik" onclick="tambahTransaksi('keluar')">− Tarik Uang 🌟</button>
+  </div>
+
+  <h3>👑 Riwayat Tabungan 🍎 🌟</h3>
+  <ul class="history-list" id="historyList"></ul>
+</div>
+
+<script>
+  const MILESTONE_TENGAH = 17000000;
+  const TARGET_AKHIR = 25000000;
+  const BASE_TARGET_DATE = new Date(2027, 4, 9);
+  const ESTIMASI_HARIAN = 185000;
+
+  let dataTransaksi = JSON.parse(localStorage.getItem('snowWhiteTabungan')) || [];
+
+  function formatRupiah(angka) {
+    return 'Rp ' + angka.toLocaleString('id-ID');
+  }
+
+  function formatTanggalIndo(dateObj) {
+    return dateObj.toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+  }
+
+  function hitungPersenBar(saldo) {
+    if (saldo <= 0) return 0;
+    if (saldo <= MILESTONE_TENGAH) {
+      return (saldo / MILESTONE_TENGAH) * 50;
+    }
+    if (saldo < TARGET_AKHIR) {
+      return 50 + ((saldo - MILESTONE_TENGAH) / (TARGET_AKHIR - MILESTONE_TENGAH)) * 50;
+    }
+    return 100;
+  }
+
+  function tambahTransaksi(jenis) {
+    const nominalInput = document.getElementById('nominal');
+    const catatanInput = document.getElementById('catatan');
+
+    const nominal = Number(nominalInput.value);
+    const catatan = catatanInput.value.trim() || (jenis === 'masuk' ? 'Nabung' : 'Tarik tabungan');
+
+    if (nominal <= 0) {
+      alert('Masukkan nominal yang valid ya!');
+      return;
+    }
+
+    const transaksiBaru = {
+      id: Date.now(),
+      tanggal: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
+      jenis: jenis,
+      nominal: nominal,
+      catatan: catatan
+    };
+
+    dataTransaksi.unshift(transaksiBaru);
+    localStorage.setItem('snowWhiteTabungan', JSON.stringify(dataTransaksi));
+
+    nominalInput.value = '';
+    catatanInput.value = '';
+    updateUI();
+  }
+
+  function hapusTransaksi(id) {
+    dataTransaksi = dataTransaksi.filter(item => item.id !== id);
+    localStorage.setItem('snowWhiteTabungan', JSON.stringify(dataTransaksi));
+    updateUI();
+  }
+
+  function updateUI() {
+    let totalSaldo = 0;
+    let totalDitarik = 0;
+
+    dataTransaksi.forEach(item => {
+      if (item.jenis === 'masuk') {
+        totalSaldo += item.nominal;
+      } else {
+        totalSaldo -= item.nominal;
+        totalDitarik += item.nominal;
+      }
+    });
+
+    const sisaAkhir = Math.max(TARGET_AKHIR - totalSaldo, 0);
+    const sisaKe17Juta = Math.max(MILESTONE_TENGAH - totalSaldo, 0);
+    const persen = hitungPersenBar(totalSaldo);
+
+    document.getElementById('totalSaldo').textContent = formatRupiah(totalSaldo);
+    document.getElementById('sisaTarget').textContent = formatRupiah(sisaAkhir);
+    document.getElementById('progressBar').style.width = persen + '%';
+    document.getElementById('progressPercent').textContent = persen.toFixed(1) + '%';
+
+    const milestoneEl = document.getElementById('milestoneText');
+    if (totalSaldo >= TARGET_AKHIR) {
+      milestoneEl.textContent = '👑 Selamat! Target akhir Rp 25.000.000 sudah tercapai! 🌟';
+    } else if (totalSaldo >= MILESTONE_TENGAH) {
+      milestoneEl.textContent = `🌟 Patokan Rp 17 Juta tercapai! Kurang ${formatRupiah(sisaAkhir)} ke Rp 25 Juta`;
+    } else {
+      milestoneEl.textContent = `🍎 Kurang ${formatRupiah(sisaKe17Juta)} lagi menuju patokan 50% (Rp 17 Juta)`;
+    }
+
+    const mascotEl = document.getElementById('mascot');
+    if (persen >= 100) {
+      mascotEl.textContent = '👑';
+    } else if (persen >= 50) {
+      mascotEl.textContent = '🌟';
+    } else {
+      mascotEl.textContent = '🍎';
+    }
+
+    const extraDays = totalDitarik > 0 ? Math.ceil(totalDitarik / ESTIMASI_HARIAN) : 0;
+    const adjustedDate = new Date(BASE_TARGET_DATE.getTime());
+    adjustedDate.setDate(adjustedDate.getDate() + extraDays);
+
+    document.getElementById('targetDateText').textContent = formatTanggalIndo(adjustedDate);
+    const delayedNote = document.getElementById('delayedNote');
+    if (extraDays > 0) {
+      delayedNote.textContent = `(Mundur +${extraDays} hari karena tarik 🌟)`;
+    } else {
+      delayedNote.textContent = '';
+    }
+
+    const listEl = document.getElementById('historyList');
+    listEl.innerHTML = '';
+
+    if (dataTransaksi.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">Belum ada catatan. Yuk mulai nabung! 🍎 🌟 👑</div>';
+      return;
+    }
+
+    dataTransaksi.forEach(item => {
+      const li = document.createElement('li');
+      li.className = 'history-item';
+
+      const tanda = item.jenis === 'masuk' ? '+' : '−';
+      const kelasWarna = item.jenis === 'masuk' ? 'amount-in' : 'amount-out';
+      const stikerItem = item.jenis === 'masuk' ? '🍎' : '🌟';
+
+      li.innerHTML = `
+        <div class="history-info">
+          <span class="history-note">${stikerItem} ${item.catatan}</span>
+          <span class="history-date">${item.tanggal}</span>
+        </div>
+        <div style="display:flex; align-items:center;">
+          <span class="history-amount ${kelasWarna}">${tanda} ${formatRupiah(item.nominal)}</span>
+          <button class="btn-delete" onclick="hapusTransaksi(${item.id})" title="Hapus">×</button>
+        </div>
+      `;
+      listEl.appendChild(li);
+    });
+  }
+
+  updateUI();
+</script>
+
+</body>
+</html>
